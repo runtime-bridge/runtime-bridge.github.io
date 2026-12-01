@@ -5,6 +5,8 @@ order: 6
 description: The daemon's local HTTP API, with server-sent events. Any language that can make a request can use it.
 ---
 
+:::video Ij6H64-tpfc
+
 Turn it on in your configuration and start the daemon:
 
 ```yaml title="~/.config/rbridge/config.yaml"

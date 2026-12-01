@@ -5,6 +5,10 @@ order: 3
 description: Profiles decide what a runtime may do, your code answers the rest, and every session leaves a record.
 ---
 
+The second video guide shows profiles, approvals and the audit log in use.
+
+:::video 2UigdSka8_A 106
+
 ## Profiles
 
 | Profile | Reads | Edits in the workspace | Commands, fetches, deletes |

@@ -11,6 +11,8 @@ npm install github:runtime-bridge/rbridge-sdk-ts
 
 Node.js 20 or later. The package ships `index.d.ts`, so editors and TypeScript get full types.
 
+:::video 0htmPerPQd8
+
 ## The everyday API
 
 ```js title="app.mjs"

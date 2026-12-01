@@ -11,6 +11,8 @@ pip install git+https://github.com/runtime-bridge/rbridge-sdk-python
 
 Python 3.10 or later, no third-party packages.
 
+:::video wOFW9GBEXkQ
+
 ## The everyday API
 
 ```py title="app.py"

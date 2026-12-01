@@ -91,3 +91,21 @@ console.log(res.data.status);
 ```
 
 With one service up and one down, Claude Code reported `degraded`, the machine's load, disk and memory, and a next step for the service that was down, without changing anything.
+
+## Built on video
+
+Five more programs, built from an empty folder on screen and run for real. The first two are short guides; the rest come from the [rbridge projects](https://www.youtube.com/playlist?list=PLRiBlgso7BpY) playlist, where new builds keep arriving. All of them are on the [Videos](/docs/videos/) page.
+
+### Apps in a few minutes
+
+:::video qGRmmeT5jpc
+
+:::video 4-DMPotD3yg
+
+### Agents doing real work
+
+:::video ND2zjc5OgaY
+
+:::video w-8ir_H_jkM
+
+:::video MYVVyJzuO0s

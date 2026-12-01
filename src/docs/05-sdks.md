@@ -14,7 +14,7 @@ description: The same operations side by side in Go, Node.js, Python and plain H
 
 The Node.js and Python SDKs start the daemon when it is not running (it then stops after 30 idle minutes), and the workspace defaults to the current folder, so there is nothing to set up before the first call. For HTTP, or a daemon that stays up, run `rbridge daemon start`. Go embeds rbridge with `bridge.New`, or talks to the daemon with `bridge.Connect`; both return the same `bridge.Client`.
 
-In Node.js and Python every option (`runtime`, `model`, `workspace`, `skills`, `profile`, `approve`, `sandbox`, `timeout`, `stream`, `chat`, `max_cost_usd`) can be set once when you create `Rbridge` and overridden on any call. The [Node.js](/docs/node/) and [Python](/docs/python/) pages also cover the lower-level clients underneath, for sessions and events you drive yourself.
+In Node.js and Python every option (`runtime`, `model`, `workspace`, `skills`, `profile`, `approve`, `sandbox`, `timeout`, `stream`, `chat`, `max_cost_usd`) can be set once when you create `Rbridge` and overridden on any call. The [Node.js](/docs/node/) and [Python](/docs/python/) pages also cover the lower-level clients underneath, for sessions and events you drive yourself. To see each SDK used from start to finish, watch the [Python](https://www.youtube.com/watch?v=wOFW9GBEXkQ) and [Node.js](https://www.youtube.com/watch?v=0htmPerPQd8) video guides, or browse every video on the [Videos](/docs/videos/) page.
 
 ## Start
 

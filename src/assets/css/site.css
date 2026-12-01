@@ -496,6 +496,46 @@ h2:hover > .anchor, h3:hover > .anchor { opacity: 1; }
   .footer-socials { margin-left: 0; }
 }
 
+/* ---------- videos ---------- */
+
+.video { margin: 1.8rem 0; max-width: 46rem; }
+.video-frame { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 3px solid var(--line); border-radius: var(--radius); box-shadow: 5px 5px 0 var(--line); }
+.video-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+.video-frame:hover img { transform: scale(1.03); }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-play { position: absolute; right: 0.6rem; bottom: 0.6rem; width: 3rem; height: 3rem; background: var(--red); border: 3px solid var(--line); border-radius: 50%; box-shadow: 3px 3px 0 var(--line); transition: transform 0.15s ease; }
+.video-play::after { content: ""; position: absolute; top: 50%; left: 55%; transform: translate(-50%, -50%); border-style: solid; border-width: 0.55rem 0 0.55rem 0.9rem; border-color: transparent transparent transparent #fff; }
+.video-frame:hover .video-play { transform: scale(1.1) rotate(-6deg); }
+.video-time { position: absolute; right: 4rem; bottom: 1.05rem; padding: 0.15rem 0.5rem; font: 600 0.78rem/1.4 var(--mono); color: #14110f; background: var(--yellow); border: 2px solid var(--line); }
+.video figcaption { display: grid; gap: 0.15rem; margin-top: 0.8rem; }
+.video figcaption strong { font-size: 1.08rem; }
+.video figcaption span { color: var(--muted); font-size: 0.95rem; }
+.video .video-meta { font-size: 0.85rem; }
+.video .video-meta a { margin-right: 0.3rem; }
+
+.playlist { margin: 1.6rem 0 2.4rem; }
+.playlist-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.2rem; margin-bottom: 1.4rem; background: var(--paper-deep); color: var(--text); border: 3px solid var(--line); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--line); }
+.playlist-head div { display: grid; gap: 0.2rem; max-width: 32rem; }
+.playlist-head strong { font: 1.6rem/1.05 var(--display); letter-spacing: 0.04em; }
+.playlist-head span { color: var(--muted); font-size: 0.95rem; }
+.playlist-head .btn { flex: none; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.6rem 1.4rem; }
+.video-grid .video { margin: 0; }
+
+.watch { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.watch-feature .video { margin: 0; max-width: none; }
+.watch-feature .video-frame { box-shadow: var(--shadow-lg); }
+.watch-lists { display: grid; gap: 1.4rem; }
+.watch-lists .btn { justify-self: start; }
+.watch-list { display: block; padding: 1.3rem 1.3rem 1.1rem 5.2rem; color: var(--text); text-decoration: none; transition: transform 0.15s ease; }
+.watch-list:hover { transform: translate(-2px, -2px) rotate(-0.4deg); }
+.watch-list h3 { margin: 0 0 0.3rem; font: 1.7rem/1.05 var(--display); letter-spacing: 0.04em; }
+.watch-list p { margin: 0 0 0.6rem; color: var(--muted); }
+.watch-go { font-weight: 700; color: var(--link); }
+.watch-go::after { content: " \2192"; }
+.watch-count { position: absolute; top: 1.2rem; left: 1.1rem; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; font: 1.8rem/1 var(--display); color: #14110f; background: var(--yellow); border: 3px solid var(--line); border-radius: var(--radius); box-shadow: 3px 3px 0 var(--line); }
+.watch-count-red { background: var(--red); color: #fff; }
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 1100px) {
@@ -510,7 +550,7 @@ h2:hover > .anchor, h3:hover > .anchor { opacity: 1; }
   .cover { transform: rotate(1.5deg); }
   .cover .bubble { left: 0; }
   .hero-art { margin-top: 2rem; }
-  .strip, .powers { grid-template-columns: 1fr; }
+  .strip, .powers, .watch { grid-template-columns: 1fr; }
   .strip .panel { min-height: 0; }
   .docs { grid-template-columns: 1fr; }
   .sidebar nav { position: static; max-height: none; display: none; }

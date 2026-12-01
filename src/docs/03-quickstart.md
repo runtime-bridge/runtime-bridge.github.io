@@ -5,6 +5,10 @@ order: 3
 description: From nothing to a task with a skill and an approval, in five minutes.
 ---
 
+Prefer to watch? This guide covers the same ground on screen.
+
+:::video 2N06KCrks4M
+
 ## 1. See what you have
 
 `rbridge init` creates rbridge's folders and a starter configuration; it is safe to run again.

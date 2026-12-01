@@ -12,6 +12,7 @@
       <div class="hero-actions">
         <a class="btn" href="/docs/quickstart/">Start reading</a>
         <a class="btn btn-ghost" href="https://github.com/runtime-bridge/rbridge" rel="noopener">See the source</a>
+        <a class="btn btn-ghost" href="#watch">Watch the videos</a>
       </div>
       <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/runtime-bridge/rbridge/main/scripts/install.sh | sh</code><button class="copy" type="button">Copy</button></div>
     </div>
@@ -188,6 +189,22 @@ curl -s http://127.0.0.1:7432/v1/run \
   -H "X-Rbridge-Client: my-app" \
   -d '{"task": {"workspace": "/home/me/src/app", "prompt": "Audit this project"}}'
 {{/code}}</code></pre></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="watch">
+  <div class="section-head reveal">
+    <span class="caption">Now showing</span>
+    <h2>Watch it run</h2>
+    <p>Every video installs and runs rbridge for real. Start with the first guide, then see agents take on real projects.</p>
+  </div>
+  <div class="watch">
+    <div class="watch-feature reveal">{{video:2N06KCrks4M}}</div>
+    <div class="watch-lists">
+      <a class="panel watch-list reveal" href="{{playlist-url:guides}}" rel="noopener"><span class="watch-count">{{count:guides}}</span><h3>Video guides</h3><p>From install to small apps in Python and Node.js, three to four minutes each.</p><span class="watch-go">Open the playlist</span></a>
+      <a class="panel watch-list reveal" href="{{playlist-url:projects}}" rel="noopener"><span class="watch-count watch-count-red">{{count:projects}}</span><h3>Projects</h3><p>Agents that write their own tools, work as a team and prove what they find.</p><span class="watch-go">Open the playlist</span></a>
+      <a class="btn btn-ghost reveal" href="/docs/videos/">Every video, in order</a>
     </div>
   </div>
 </section>

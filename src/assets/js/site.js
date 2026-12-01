@@ -10,6 +10,25 @@ $(".theme")?.addEventListener("click", () => {
   localStorage.setItem("rb-theme", next);
 });
 
+// Videos load only when asked for: the thumbnail is a link to YouTube until
+// it is clicked, then the player takes its place.
+$$("[data-video]").forEach((a) => {
+  a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const start = Number(a.dataset.start) || 0;
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0${start ? `&start=${start}` : ""}`;
+    frame.title = a.getAttribute("aria-label")?.replace(/^Play /, "") ?? "Video";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    const box = document.createElement("div");
+    box.className = "video-frame";
+    box.append(frame);
+    a.replaceWith(box);
+  });
+});
+
 // Copy buttons on code blocks and the install line.
 $$(".copy").forEach((btn) => {
   btn.addEventListener("click", async () => {

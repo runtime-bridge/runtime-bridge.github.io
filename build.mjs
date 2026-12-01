@@ -22,6 +22,63 @@ const site = {
   org: "https://github.com/runtime-bridge",
 };
 
+// ---------- videos ----------
+//
+// Every video lives on YouTube in one of two playlists. A video without an id
+// is not public yet and is left out everywhere until its id is filled in.
+
+const playlists = {
+  guides: {
+    title: "rbridge video guides",
+    url: "https://www.youtube.com/playlist?list=PLPYGnfWUr4-k",
+    blurb: "Seven short guides, from installing rbridge to building small apps on it with Python and Node.js.",
+  },
+  projects: {
+    title: "rbridge projects",
+    url: "https://www.youtube.com/playlist?list=PLRiBlgso7BpY",
+    blurb: "Longer builds where agents do real work: reconciling bank statements, writing a sales report as a team, reviewing a pull request and more.",
+  },
+};
+const videos = [
+  { id: "2N06KCrks4M", list: "guides", time: "4:17", title: "rbridge from scratch", about: "Install rbridge, check your runtimes, run a first task, pick a model, bring files and hold a conversation." },
+  { id: "2UigdSka8_A", list: "guides", time: "4:04", title: "Skills, policy and the daemon", about: "Add skills, decide what tasks may do with profiles and approvals, read the audit log and share one rbridge between programs." },
+  { id: "wOFW9GBEXkQ", list: "guides", time: "3:44", title: "The Python SDK", about: "Runs, streaming, conversations, run_many, Pydantic answers, files, skills and AsyncRbridge." },
+  { id: "0htmPerPQd8", list: "guides", time: "3:00", title: "The Node.js SDK", about: "A first run, streaming and conversations, triaging tickets side by side, skills and files." },
+  { id: "Ij6H64-tpfc", list: "guides", time: "3:23", title: "The HTTP API and Go", about: "The local HTTP API with curl, then rbridge inside a Go program and connected to the daemon." },
+  { id: "qGRmmeT5jpc", list: "guides", time: "3:24", title: "An expenses inbox with FastAPI", about: "Receipts and invoices checked against an expenses policy by a skill and a Pydantic schema." },
+  { id: "4-DMPotD3yg", list: "guides", time: "3:50", title: "A meeting action board in Node.js", about: "Meeting notes become action cards, and a conversation per meeting answers follow-up questions." },
+  { id: "ND2zjc5OgaY", list: "projects", time: "9:42", title: "Bank reconciliation in Python", about: "The rules live in a skill; the runtime writes and runs its own matcher, then reviews what is left." },
+  { id: "w-8ir_H_jkM", list: "projects", time: "8:11", title: "A sales report by a team of agents", about: "A lead and one analyst per shop working in parallel, each writing its own analysis and chart tools." },
+  { id: "MYVVyJzuO0s", list: "projects", time: "8:08", title: "Pull request review agents in Node.js", about: "Security, correctness and test reviewers that prove every finding, under a profile that judges every write." },
+  { id: "", list: "projects", time: "8:33", title: "Supplier quotes in Go", about: "One agent per quote (PDF, Word and email) and a cost tool the runtime writes to apply the buying rules." },
+  { id: "", list: "projects", time: "8:10", title: "A staff rota, solved and checked", about: "A solver tool plans the week and an independent checker agent with its own tool verifies every rule." },
+];
+const live = videos.filter((v) => v.id);
+
+function videoCard(id, start = 0) {
+  const v = live.find((x) => x.id === id);
+  if (!v) return "";
+  const pl = playlists[v.list];
+  const inList = live.filter((x) => x.list === v.list);
+  const n = inList.indexOf(v) + 1;
+  const at = start ? `${Math.floor(start / 60)}:${String(start % 60).padStart(2, "0")}` : "";
+  const watch = `https://www.youtube.com/watch?v=${v.id}${start ? `&t=${start}s` : ""}`;
+  return `<figure class="video">
+<a class="video-frame" href="${watch}" rel="noopener" data-video="${v.id}" data-start="${start}" aria-label="Play ${esc(v.title)}">
+<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play" aria-hidden="true"></span><span class="video-time">${at ? `from ${at}` : v.time}</span></a>
+<figcaption><strong>${esc(v.title)}</strong><span>${esc(v.about)}</span><span class="video-meta">Video ${n} of the <a href="${pl.url}" rel="noopener">${esc(pl.title)}</a> playlist. <a href="${watch}" rel="noopener">Watch on YouTube</a></span></figcaption>
+</figure>`;
+}
+
+function playlistGrid(key) {
+  const pl = playlists[key];
+  const items = live.filter((v) => v.list === key);
+  return `<div class="playlist">
+<div class="playlist-head"><div><strong>${esc(pl.title)}</strong><span>${esc(pl.blurb)}</span></div><a class="btn btn-blue" href="${pl.url}" rel="noopener">Open the playlist</a></div>
+<div class="video-grid">${items.map((v) => videoCard(v.id)).join("\n")}</div>
+</div>`;
+}
+
 // ---------- text helpers ----------
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -174,6 +231,24 @@ function markdown(text, toc) {
       html += `</div>\n`;
       continue;
     }
+    // :::video <id> [start seconds]   one video
+    // :::playlist <guides|projects>   a playlist with all its videos
+    const vid = /^:::video\s+(\S+)(?:\s+(\d+))?\s*$/.exec(line);
+    if (vid) {
+      flush();
+      if (!live.some((v) => v.id === vid[1])) throw new Error(`unknown video ${vid[1]}`);
+      html += videoCard(vid[1], Number(vid[2] ?? 0)) + "\n";
+      i++;
+      continue;
+    }
+    const plist = /^:::playlist\s+(\w+)\s*$/.exec(line);
+    if (plist) {
+      flush();
+      if (!playlists[plist[1]]) throw new Error(`unknown playlist ${plist[1]}`);
+      html += playlistGrid(plist[1]) + "\n";
+      i++;
+      continue;
+    }
     const callout = /^:::(note|tip|warn)(?:\s+(.*))?$/.exec(line);
     if (callout) {
       flush();
@@ -305,6 +380,7 @@ function topbar(active) {
     ${link("/docs/cli/", "CLI", "cli")}
     ${link("/docs/sdks/", "SDKs", "sdks")}
     ${link("/docs/examples/", "Examples", "examples")}
+    ${link("/docs/videos/", "Videos", "videos")}
     <a href="${site.repo}" rel="noopener">GitHub</a>
   </nav>
   <div class="topbar-tools">
@@ -351,7 +427,7 @@ function docPage(page, pages) {
   const prev = pages[idx - 1];
   const next = pages[idx + 1];
   const toc = page.toc.filter((t) => t.level === 2);
-  const active = { cli: "cli", sdks: "sdks", examples: "examples" }[page.slug] ?? "docs";
+  const active = { cli: "cli", sdks: "sdks", examples: "examples", videos: "videos" }[page.slug] ?? "docs";
   return `${head({ title: `${page.meta.title} - rbridge docs`, description: page.meta.description || "rbridge documentation", pathname: page.url })}
 <body class="docs-body">
 ${topbar(active)}
@@ -426,6 +502,9 @@ export function build() {
       .replace("{{topbar}}", topbar("home"))
       .replace("{{footer}}", footer())
       .replace("{{socials}}", socialLinks())
+      .replace(/\{\{video:([\w-]+)\}\}/g, (_, id) => videoCard(id))
+      .replace(/\{\{playlist-url:(\w+)\}\}/g, (_, key) => playlists[key].url)
+      .replace(/\{\{count:(\w+)\}\}/g, (_, key) => String(live.filter((v) => v.list === key).length))
       .replace(/\{\{code:(\w+)\}\}([\s\S]*?)\{\{\/code\}\}/g, (_, lang, code) => highlight(code.replace(/^\n/, ""), lang)),
   );
   write("404.html", `${head({ title: "Lost in another universe - rbridge", description: "Page not found", pathname: "/404.html" })}
@@ -437,7 +516,7 @@ export function build() {
     u: p.url,
     s: p.meta.section,
     h: p.toc.map((t) => [t.text, t.id]),
-    x: p.text.replace(/```[\s\S]*?```/g, " ").replace(/[#*`|>:[\]()-]/g, " ").replace(/\s+/g, " ").slice(0, 4000),
+    x: p.text.replace(/^:::(?:video|playlist) .*$/gm, " ").replace(/```[\s\S]*?```/g, " ").replace(/[#*`|>:[\]()-]/g, " ").replace(/\s+/g, " ").slice(0, 4000),
   }));
   write("search.json", JSON.stringify(index));
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...pages.map((p) => p.url)].map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
